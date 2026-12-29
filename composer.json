@@ -1,0 +1,9 @@
+{
+  "name": "apex-cms/sdk",
+  "description": "Official PHP client for Apex CMS (Modern Headless CMS)",
+  "type": "library",
+  "license": "MIT",
+  "require": { "php": ">=8.0", "ext-curl": "*", "ext-json": "*" },
+  "autoload": { "files": ["src/ApexCms.php"] },
+  "keywords": ["headless-cms", "cms", "apex-cms", "sdk"]
+}
