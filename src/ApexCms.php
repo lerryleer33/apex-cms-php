@@ -25,7 +25,7 @@ final class Content
     public function list(array $options = []): array
     {
         $query = [];
-        foreach (['status', 'search', 'sort', 'limit', 'page'] as $k) {
+        foreach (['status', 'search', 'sort', 'limit', 'page', 'locale'] as $k) {
             if (!empty($options[$k])) $query[$k] = $options[$k];
         }
         foreach (['populate', 'fields'] as $k) {
@@ -47,6 +47,7 @@ final class Content
     public function get(string $idOrSlug, array $options = []): array
     {
         $query = [];
+        if (!empty($options['locale'])) $query['locale'] = $options['locale'];
         if (!empty($options['populate'])) {
             $query['populate'] = is_array($options['populate']) ? implode(',', $options['populate']) : $options['populate'];
         }
